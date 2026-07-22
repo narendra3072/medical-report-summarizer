@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Report Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>Medical Report Summarizer</h1>
+        <p>Paste a medical report and receive a clear, patient-friendly summary.</p>
+      </section>
+
+      <form method="post" class="card">
+        <label for="report">Medical report</label>
+        <textarea id="report" name="report" placeholder="Paste the report here..." rows="12"></textarea>
+        <button type="submit">Generate Summary</button>
+      </form>
+
+      {% if summary %}
+      <section class="card output">
+        <h2>Simple Summary</h2>
+        <ul>
+          {% for point in summary %}
+          <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
